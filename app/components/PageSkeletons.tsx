@@ -5,9 +5,11 @@ import { Skeleton } from '@/components/ui/skeleton';
 
 function Container({
     label,
+    className = '',
     children,
 }: {
     label: string;
+    className?: string;
     children: React.ReactNode;
 }) {
     return (
@@ -15,7 +17,7 @@ function Container({
             role="status"
             aria-label={label}
             aria-busy="true"
-            className="flex flex-col gap-4 p-3 sm:p-8"
+            className={`flex flex-col gap-4 p-3 sm:p-8 ${className}`}
         >
             {children}
         </div>
@@ -66,11 +68,14 @@ export function ApplicationsSkeleton() {
 
 export function ApplicationDetailSkeleton() {
     return (
-        <Container label="Loading application">
+        <Container label="Loading application" className="max-w-[800px]">
             <Skeleton className="h-[30px] w-20" />
             <div className="flex items-center justify-between">
                 <Skeleton className="h-7 w-64 sm:h-9 sm:w-96" />
-                <Skeleton className="h-[30px] w-16" />
+                <div className="flex gap-2">
+                    <Skeleton className="h-[30px] w-16" />
+                    <Skeleton className="h-[30px] w-20" />
+                </div>
             </div>
             <div className="flex flex-wrap gap-4">
                 <Skeleton className="h-4 w-24" />
@@ -91,7 +96,7 @@ export function ApplicationDetailSkeleton() {
                     </div>
                 </div>
                 {Array.from({ length: 2 }).map((_, i) => (
-                    <div key={i} className="flex max-w-[700px] flex-col gap-2">
+                    <div key={i} className="flex flex-col gap-2">
                         <Skeleton className="h-4 w-32" />
                         <Skeleton className="h-4 w-full" />
                         <Skeleton className="h-4 w-11/12" />
