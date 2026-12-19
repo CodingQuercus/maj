@@ -56,20 +56,25 @@ const sampleEntries = [
 ];
 
 const stages = [
+    { status: 'saved', label: 'Saved' },
     { status: 'applied', label: 'Applied' },
     { status: 'assessment', label: 'Assessment' },
     { status: 'interview', label: 'Interview' },
     { status: 'offer', label: 'Offer' },
 ];
 
-// Demo numbers for the "By status" preview (12 applications in all).
+// Demo numbers for the "By status" preview: every status, as in the app's overview. The 12
+// sent (all but Saved) match the "12 applied" on the journal above.
 const statusCounts = [
+    { status: 'saved', label: 'Saved', count: 2 },
     { status: 'applied', label: 'Applied', count: 5 },
     { status: 'assessment', label: 'Assessment', count: 1 },
     { status: 'interview', label: 'Interview', count: 2 },
     { status: 'offer', label: 'Offer', count: 1 },
+    { status: 'rejected', label: 'Rejected', count: 2 },
+    { status: 'withdrawn', label: 'Withdrawn', count: 1 },
 ];
-const STATUS_TOTAL = 12;
+const STATUS_TOTAL = statusCounts.reduce((sum, s) => sum + s.count, 0);
 
 const features = [
     {
@@ -214,6 +219,9 @@ export default async function HomePage() {
                                     className={styles.preview}
                                     aria-hidden="true"
                                 >
+                                    <span className={styles.previewTitle}>
+                                        Stages
+                                    </span>
                                     {/* The stages an application moves through. */}
                                     <ol className={styles.flow}>
                                         {stages.map((st, j) => (

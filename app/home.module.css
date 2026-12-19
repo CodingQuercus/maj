@@ -32,7 +32,9 @@
     width: 100%;
     max-width: 1160px;
     margin-inline: auto;
-    padding: var(--space-20) var(--space-8) var(--space-24);
+    /* No bottom padding: the illustration's own bottom room (where the sticky note hangs)
+       and the steps' top padding already make the gap to the next section. */
+    padding: var(--space-8) var(--space-8) 0;
     display: grid;
     grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
     align-items: center;
@@ -43,7 +45,7 @@
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: var(--space-6);
+    gap: var(--space-4);
 }
 
 .headline {
@@ -70,6 +72,8 @@
 }
 
 .signIn {
+    /* Closer to the buttons it goes with: 12px instead of the column's 16px. */
+    margin-top: calc(-1 * var(--space-1));
     font-size: var(--text-sm);
     color: var(--color-text-tertiary);
 }
@@ -243,7 +247,6 @@
     max-width: 1160px;
     margin-inline: auto;
     padding: var(--space-20) var(--space-8);
-    border-top: 1px solid var(--paper-line);
 }
 
 .stepList {
@@ -292,6 +295,8 @@
     gap: var(--space-3);
     margin-top: var(--space-2);
     padding: var(--space-4);
+    /* Fills the rest of the step, so the three cards end on one line on desktop. */
+    flex: 1;
     background: var(--paper);
     border: 1px solid var(--paper-line);
     border-radius: var(--radius-lg);
@@ -310,6 +315,9 @@
     padding: 0;
     display: flex;
     flex-direction: column;
+    /* Spread over the card's height when the step is taller than the list. */
+    flex: 1;
+    justify-content: space-between;
     gap: var(--space-2);
 }
 
@@ -344,13 +352,16 @@
 
 
 
-/* Stages as badges joined by arrows, top to bottom (four in a row don't fit the column). */
+/* Stages as badges joined by arrows, top to bottom (five in a row don't fit the column),
+   spread over the card's height. */
 .flow {
     list-style: none;
     margin: 0;
     padding: 0;
     display: flex;
     flex-direction: column;
+    flex: 1;
+    justify-content: space-between;
     align-items: center;
 }
 
@@ -441,7 +452,8 @@
 .cover {
     /* Same content width as the sections above (1160px minus their side padding). */
     width: min(1096px, calc(100% - 2 * var(--space-8)));
-    margin: 0 auto var(--space-16);
+    /* Same space below as between the sections above. */
+    margin: 0 auto var(--space-20);
     padding: var(--space-16) var(--space-8);
     border-radius: var(--radius-2xl);
     background:
@@ -565,38 +577,11 @@
 
 /* ---------- Responsive ---------- */
 
-/* Desktop: the hero fills exactly the first screen below the nav, with its content
-   vertically centred, so nothing of it spills past the fold. 102px is HomeNav's height
-   (32px padding top and bottom + logo block + border). */
-@media (min-width: 1024px) {
-    .hero {
-        min-height: calc(100svh - 102px);
-        padding-block: var(--space-10);
-    }
-}
-
-/* Short desktop screens (small laptops): tighten the illustration so the hero still fits. */
-@media (min-width: 1024px) and (max-height: 780px) {
-    .illustration {
-        padding-top: var(--space-4);
-        padding-bottom: var(--space-12);
-    }
-
-    .entry {
-        padding: var(--space-2) 0;
-    }
-
-    .journalPage {
-        padding-top: var(--space-4);
-        padding-bottom: var(--space-4);
-    }
-}
-
 @media (max-width: 1023px) {
     .hero {
         grid-template-columns: 1fr;
         gap: var(--space-12);
-        padding-top: var(--space-16);
+        padding-top: var(--space-10);
         padding-bottom: var(--space-16);
     }
 
@@ -629,7 +614,7 @@
 
 @media (max-width: 639px) {
     .hero {
-        padding: var(--space-10) var(--space-4) var(--space-12);
+        padding: var(--space-8) var(--space-4) var(--space-12);
         gap: var(--space-10);
     }
 
@@ -677,7 +662,7 @@
 
     .cover {
         width: calc(100% - 2 * var(--space-4));
-        margin-bottom: var(--space-12);
+        margin-bottom: var(--space-16);
         padding: var(--space-12) var(--space-6) var(--space-12) calc(var(--space-6) + 20px);
     }
 }
