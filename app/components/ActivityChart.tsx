@@ -210,8 +210,8 @@ export default function ActivityChart({
                         aria-live="polite"
                     >
                         {period
-                            ? `${period.count} application${period.count === 1 ? '' : 's'} · select a day to narrow the list`
-                            : 'By date applied · select a bar to zoom in'}
+                            ? 'Select a day to narrow the list.'
+                            : 'By date applied. Select a bar to zoom in.'}
                     </p>
                 </div>
                 {period && (
@@ -274,26 +274,13 @@ export default function ActivityChart({
                                 />
                                 <Tooltip
                                     cursor={{ fill: 'var(--color-overlay)' }}
-                                    // Same look as the By status tooltip: paper, border, soft shadow.
-                                    contentStyle={{
-                                        background: 'var(--color-white)',
-                                        borderRadius: '8px',
-                                        border: '1px solid var(--color-border)',
-                                        boxShadow: 'var(--shadow-sm)',
-                                        fontSize: 'var(--text-sm)',
-                                        color: 'var(--color-text-primary)',
+                                    content={({ active, payload }) => {
+                                        const bucket = payload?.[0]?.payload as
+                                            | Bucket
+                                            | undefined;
+                                        if (!active || !bucket) return null;
+                                        return <BarTooltip bucket={bucket} />;
                                     }}
-                                    labelStyle={{ fontWeight: 600 }}
-                                    itemStyle={{
-                                        color: 'var(--color-text-secondary)',
-                                    }}
-                                    labelFormatter={(_, payload) =>
-                                        payload?.[0]?.payload?.title ?? ''
-                                    }
-                                    formatter={(value) => [
-                                        value,
-                                        'Applications',
-                                    ]}
                                 />
                                 <Bar
                                     dataKey="count"
@@ -354,7 +341,8 @@ export default function ActivityChart({
                         <div className="mt-4 border-t border-[var(--color-border-soft)] pt-3">
                             <div className="mb-2 flex items-center justify-between gap-2">
                                 <h3 className="text-sm font-medium text-foreground">
-                                    {day ? day : period!.title}
+                                    {/* The heading above already names the period, so only a picked day is named here. */}
+                                    {day ?? 'Applications'}
                                     <span className="ml-2 font-normal text-[var(--color-text-tertiary)]">
                                         {inRange.length}
                                     </span>
@@ -390,7 +378,7 @@ export default function ActivityChart({
                                                     </span>
                                                     <span className="text-[var(--color-text-secondary)]">
                                                         {' '}
-                                                        · {a.company}
+                                                        at {a.company}
                                                     </span>
                                                 </span>
                                                 <span
@@ -417,5 +405,15 @@ export default function ActivityChart({
                 </>
             )}
         </section>
+    );
+}
+
+// Same look as the By status tooltip: one line on paper, with a border and a soft shadow.
+function BarTooltip({ bucket }: { bucket: Bucket }) {
+    return (
+        <div className="rounded-lg border border-border bg-[var(--color-white)] px-2.5 py-1 text-xs whitespace-nowrap text-foreground tabular-nums shadow-[var(--shadow-sm)]">
+            <span className="font-medium">{bucket.title}</span>: {bucket.count}{' '}
+            application{bucket.count === 1 ? '' : 's'}
+        </div>
     );
 }
