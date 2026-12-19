@@ -168,7 +168,7 @@ export default function EventsSection({
                                     <span className="text-[var(--color-text-secondary)] tabular-nums">
                                         {formatDate(event.event_date)}
                                         {event.start_time &&
-                                            ` · ${formatTime(event.start_time)}`}
+                                            `, ${formatTime(event.start_time)}`}
                                     </span>
                                     {!isUpcoming(event) && (
                                         <span className="text-xs text-[var(--color-text-tertiary)]">

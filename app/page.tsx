@@ -82,7 +82,7 @@ const features = [
     },
     {
         title: 'Keep everything in one place',
-        desc: 'Job description, notes, deadlines and status — all per application.',
+        desc: 'Job description, notes, deadlines and status for every application.',
     },
 ];
 
@@ -162,7 +162,7 @@ export default async function HomePage() {
                                                 {entry.role}
                                             </span>
                                             <span className={styles.entryMeta}>
-                                                {entry.company} · {entry.date}
+                                                {entry.company}, {entry.date}
                                             </span>
                                         </div>
                                         <span
@@ -188,8 +188,7 @@ export default async function HomePage() {
                     </div>
                     <div className={styles.note}>
                         <span className={styles.noteLabel}>Thu 10:00</span>
-                        Interview at Wavely — video call with the hiring
-                        manager.
+                        Video interview with the hiring manager at Wavely.
                     </div>
                 </div>
             </section>
@@ -311,7 +310,7 @@ export default async function HomePage() {
                                             </span>
                                         </span>
                                         <span className={styles.detailApplied}>
-                                            Applied 2026-05-10 · Deadline
+                                            Applied 2026-05-10, deadline
                                             2026-06-01
                                         </span>
                                     </div>
