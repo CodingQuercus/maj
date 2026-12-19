@@ -274,7 +274,9 @@
         line-height: var(--leading-normal);
         color: var(--color-text-secondary);
         background-color: var(--color-canvas);
-        min-height: 100vh;
+        /* dvh: the height actually visible, so a phone browser's toolbars don't make
+           short pages scroll. */
+        min-height: 100dvh;
     }
 
     /* TYPOGRAPHY */
