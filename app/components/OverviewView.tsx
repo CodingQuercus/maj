@@ -178,7 +178,7 @@ export default function OverviewView({
                     {/* Status breakdown: one row per status in pipeline order, the badge names it
                         and a single-colour bar shows its share. Each row opens the filtered list. */}
                     <section
-                        className={`${card} p-5`}
+                        className={`${card} p-4 sm:p-5`}
                         aria-labelledby="status-heading"
                     >
                         <h2
@@ -241,7 +241,7 @@ export default function OverviewView({
                     {/* Upcoming: interviews and other events together with deadlines; when
                         first, then what, one link per row. */}
                     <section
-                        className={`${card} p-5`}
+                        className={`${card} p-4 sm:p-5`}
                         aria-labelledby="upcoming-heading"
                     >
                         <div className="mb-3 flex items-center justify-between gap-2">
@@ -311,7 +311,7 @@ export default function OverviewView({
                 {/* Activity per week/month, with zoom into a period. */}
                 <ActivityChart
                     applications={applications}
-                    className={`${card} p-5`}
+                    className={`${card} p-4 sm:p-5`}
                 />
             </div>
         </div>

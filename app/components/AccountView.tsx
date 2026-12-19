@@ -23,14 +23,14 @@ export default function AccountView({
             <PageTitle icon={<Settings />} title="Account" />
             <hr />
 
-            <div className="pt-4">
+            <div>
                 <section
-                    className="mb-4 max-w-[480px] rounded-xl border border-border bg-card p-6 shadow-[var(--shadow-xs)]"
+                    className="mb-4 max-w-[480px] rounded-xl border border-border bg-card p-4 shadow-[var(--shadow-xs)] sm:p-5"
                     aria-labelledby="profile-heading"
                 >
                     <h2
                         id="profile-heading"
-                        className="mb-6 text-[length:var(--text-md)]"
+                        className="mb-3 text-[length:var(--text-md)]"
                     >
                         Profile
                     </h2>

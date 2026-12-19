@@ -368,7 +368,7 @@ function Agenda({
     return (
         <section
             aria-labelledby="agenda-heading"
-            className="flex flex-col rounded-xl border border-border bg-card p-4 shadow-[var(--shadow-xs)]"
+            className="flex flex-col rounded-xl border border-border bg-card p-4 shadow-[var(--shadow-xs)] sm:p-5"
         >
             {picked && (
                 <Button
