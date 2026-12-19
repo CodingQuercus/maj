@@ -1,10 +1,10 @@
 /* Start page — an editorial "journal" look built on the app's tokens. */
 
 .page {
-    /* Warm paper canvas for the start page only. HomeNav and the footer pick it up. */
-    --color-canvas: #f7f4ee;
-    --paper: #fffdf8;
-    --paper-line: #e8e2d6;
+    /* Paper tones for the start page. HomeNav and the footer pick up the canvas. */
+    --color-canvas: #ffffff;
+    --paper: #ffffff;
+    --paper-line: #e4e4e7;
     --paper-margin: #efc3bb;
     --note: #fbe7a1;
     --note-ink: #5b4a12;
@@ -462,7 +462,7 @@
     font-size: clamp(1.75rem, 3.4vw, 2.5rem);
     line-height: 1.1;
     letter-spacing: -0.03em;
-    color: #fffdf8;
+    color: #ffffff;
 }
 
 .cover .coverTitle em {
@@ -477,19 +477,18 @@
 }
 
 .coverPrimary {
-    background: #fffdf8;
+    background: #ffffff;
     color: var(--logo-cover);
 }
 
 .coverPrimary:hover {
-    /* A darker paper tone; white would hardly differ from the paper colour. */
-    background: #ece5d6;
+    background: #ececef;
     color: var(--logo-spine);
 }
 
 .coverGhost {
     background: transparent;
-    color: #fffdf8;
+    color: #ffffff;
     border-color: rgb(255 255 255 / 0.35);
     box-shadow: none;
 }
@@ -497,7 +496,7 @@
 .coverGhost:hover {
     background: rgb(255 255 255 / 0.16);
     border-color: rgb(255 255 255 / 0.75);
-    color: #fffdf8;
+    color: #ffffff;
 }
 
 .coverPrimary:focus-visible,
