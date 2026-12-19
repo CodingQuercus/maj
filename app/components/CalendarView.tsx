@@ -241,7 +241,7 @@ function MonthGrid({
             </div>
             <div
                 aria-hidden="true"
-                className="grid grid-cols-7 pb-1 text-center text-[11px] tracking-wider text-[var(--color-text-tertiary)] uppercase"
+                className="grid grid-cols-7 pb-1 text-center text-xs text-[var(--color-text-tertiary)]"
             >
                 {WEEKDAYS.map((d) => (
                     <span key={d}>

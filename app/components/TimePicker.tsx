@@ -145,7 +145,7 @@ export default function TimePicker({
                     onKeyDown={onKeyDown}
                 >
                     <div>
-                        <p className="px-3 py-1 text-center text-[11px] tracking-wider text-[var(--color-text-tertiary)] uppercase">
+                        <p className="px-3 py-1 text-center text-xs text-[var(--color-text-tertiary)]">
                             Hour
                         </p>
                         <ul
@@ -169,7 +169,7 @@ export default function TimePicker({
                         </ul>
                     </div>
                     <div>
-                        <p className="px-3 py-1 text-center text-[11px] tracking-wider text-[var(--color-text-tertiary)] uppercase">
+                        <p className="px-3 py-1 text-center text-xs text-[var(--color-text-tertiary)]">
                             Minute
                         </p>
                         <ul

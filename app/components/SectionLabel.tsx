@@ -14,8 +14,8 @@ export default function SectionLabel({ icon, label, noMargin }: SectionLabelProp
             <span className="text-[var(--color-text-tertiary)]" aria-hidden="true">
                 {icon}
             </span>
-            {/* An h2 (the page title is the h1), styled as a small uppercase label. */}
-            <h2 className="text-sm font-medium tracking-[var(--tracking-widest)] text-[var(--color-text-tertiary)] uppercase">
+            {/* An h2 (the page title is the h1), styled like the card headings. */}
+            <h2 className="text-sm font-semibold text-foreground">
                 {label}
             </h2>
         </div>
