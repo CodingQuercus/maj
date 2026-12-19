@@ -10,20 +10,26 @@ import StatusPopover from './StatusPopover';
 import { deadlinePassed, upcomingDeadline } from '@/lib/deadline';
 import { cn } from '@/lib/utils';
 
-// A saved job's deadline: "Apply within 3 days" when it is in the next two weeks (amber
-// when three days or less remain), or "Deadline passed". Nothing otherwise.
+// A saved job's deadline: "Apply within 3 days" when it is in the next two weeks (urgent
+// when three days or less remain), "Deadline passed", or null when there is nothing to say.
+function deadlineNote(application: JobApplication) {
+    if (deadlinePassed(application))
+        return { label: 'Deadline passed', urgent: false };
+    return upcomingDeadline(application);
+}
+
+// The note above, amber when urgent.
 function DeadlineNote({
     application,
     className,
 }: ApplicationItemProps & { className?: string }) {
-    const passed = deadlinePassed(application);
-    const info = passed ? null : upcomingDeadline(application);
-    if (!passed && !info) return null;
+    const info = deadlineNote(application);
+    if (!info) return null;
     return (
         <span
             className={cn(
                 'flex items-center gap-1 text-xs font-normal',
-                info?.urgent
+                info.urgent
                     ? 'text-[var(--status-interview-text)]'
                     : 'text-[var(--color-text-tertiary)]',
                 className
@@ -32,7 +38,7 @@ function DeadlineNote({
             suppressHydrationWarning
         >
             <Clock size={12} aria-hidden="true" />
-            {passed ? 'Deadline passed' : info!.label}
+            {info.label}
         </span>
     );
 }
@@ -85,8 +91,7 @@ export function ApplicationCard({ application }: ApplicationItemProps) {
                 layout. Same icons as on the application's page. */}
             {(application.location ||
                 application.applied_at ||
-                deadlinePassed(application) ||
-                upcomingDeadline(application)) && (
+                deadlineNote(application)) && (
                 <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-[var(--color-text-tertiary)] tabular-nums">
                     {application.location && (
                         <span className="flex min-w-0 items-center gap-1">

@@ -20,6 +20,11 @@ import { STATUS_LABELS } from '@/lib/status';
 import { dateKey, parseDateKey, toDateKey, todayLocal } from '@/lib/dates';
 import { cn } from '@/lib/utils';
 
+// The charts' hover tooltips (this one and By status on the overview): one line on paper,
+// with a border and a soft shadow.
+export const CHART_TOOLTIP =
+    'rounded-lg border border-border bg-[var(--color-white)] px-2.5 py-1 text-xs whitespace-nowrap text-foreground tabular-nums shadow-[var(--shadow-sm)]';
+
 // The app accent and a light step of it, as hex values (SVG fills).
 const ACCENT = '#0f766e';
 const ACCENT_MUTED = '#99d5cc';
@@ -408,10 +413,9 @@ export default function ActivityChart({
     );
 }
 
-// Same look as the By status tooltip: one line on paper, with a border and a soft shadow.
 function BarTooltip({ bucket }: { bucket: Bucket }) {
     return (
-        <div className="rounded-lg border border-border bg-[var(--color-white)] px-2.5 py-1 text-xs whitespace-nowrap text-foreground tabular-nums shadow-[var(--shadow-sm)]">
+        <div className={CHART_TOOLTIP}>
             <span className="font-medium">{bucket.title}</span>: {bucket.count}{' '}
             application{bucket.count === 1 ? '' : 's'}
         </div>

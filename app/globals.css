@@ -315,12 +315,6 @@
         font-size: var(--text-base);
     }
 
-    h6 {
-        font-size: var(--text-sm);
-        font-weight: 500;
-        color: var(--color-text-tertiary);
-    }
-
     p {
         color: var(--color-text-secondary);
         line-height: var(--leading-normal);

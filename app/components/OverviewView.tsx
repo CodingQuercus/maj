@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { ChevronRight, LayoutDashboard } from 'lucide-react';
 
 import PageTitle from './PageTitle';
-import ActivityChart from './ActivityChart';
+import ActivityChart, { CHART_TOOLTIP } from './ActivityChart';
 import { CalendarEvent, JobApplication, Status } from '@/lib/types';
 import { EVENT_KIND_LABELS, formatTime, isUpcoming } from '@/lib/events';
 import { OPEN_STATUSES, STATUSES, STATUS_LABELS } from '@/lib/status';
@@ -220,7 +220,12 @@ export default function OverviewView({
                                                     />
                                                     {/* Styled tooltip on hover or keyboard focus
                                                         (the browser's title tooltip can't be styled). */}
-                                                    <span className="pointer-events-none absolute bottom-full left-1/2 z-10 mb-2 -translate-x-1/2 rounded-lg border border-border bg-[var(--color-white)] px-2.5 py-1 text-xs whitespace-nowrap text-foreground tabular-nums opacity-0 shadow-[var(--shadow-sm)] transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
+                                                    <span
+                                                        className={cn(
+                                                            CHART_TOOLTIP,
+                                                            'pointer-events-none absolute bottom-full left-1/2 z-10 mb-2 -translate-x-1/2 opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100'
+                                                        )}
+                                                    >
                                                         {n} of {total} ({share}
                                                         %)
                                                     </span>
