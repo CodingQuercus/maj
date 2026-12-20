@@ -1,10 +1,10 @@
 /* Start page — an editorial "journal" look built on the app's tokens. */
 
 .page {
-    /* Warm paper canvas for the start page only. HomeNav and the footer pick it up. */
-    --color-canvas: #f7f4ee;
-    --paper: #fffdf8;
-    --paper-line: #e8e2d6;
+    /* Paper tones for the start page. HomeNav and the footer pick up the canvas. */
+    --color-canvas: #ffffff;
+    --paper: #ffffff;
+    --paper-line: #e4e4e7;
     --paper-margin: #efc3bb;
     --note: #fbe7a1;
     --note-ink: #5b4a12;
@@ -12,7 +12,7 @@
     --logo-cover: #0f766e;
     --logo-spine: #10554f;
 
-    min-height: 100vh;
+    min-height: 100dvh;
     display: flex;
     flex-direction: column;
     background:
@@ -32,7 +32,9 @@
     width: 100%;
     max-width: 1160px;
     margin-inline: auto;
-    padding: var(--space-20) var(--space-8) var(--space-24);
+    /* No bottom padding: the illustration's own bottom room (where the sticky note hangs)
+       and the steps' top padding already make the gap to the next section. */
+    padding: var(--space-8) var(--space-8) 0;
     display: grid;
     grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
     align-items: center;
@@ -43,7 +45,7 @@
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: var(--space-6);
+    gap: var(--space-4);
 }
 
 .headline {
@@ -70,6 +72,8 @@
 }
 
 .signIn {
+    /* Closer to the buttons it goes with: 12px instead of the column's 16px. */
+    margin-top: calc(-1 * var(--space-1));
     font-size: var(--text-sm);
     color: var(--color-text-tertiary);
 }
@@ -138,8 +142,6 @@
 .journalMonth {
     font-size: var(--text-xs);
     font-weight: 500;
-    letter-spacing: var(--tracking-wider);
-    text-transform: uppercase;
     color: var(--color-text-tertiary);
 }
 
@@ -243,7 +245,6 @@
     max-width: 1160px;
     margin-inline: auto;
     padding: var(--space-20) var(--space-8);
-    border-top: 1px solid var(--paper-line);
 }
 
 .stepList {
@@ -292,6 +293,8 @@
     gap: var(--space-3);
     margin-top: var(--space-2);
     padding: var(--space-4);
+    /* Fills the rest of the step, so the three cards end on one line on desktop. */
+    flex: 1;
     background: var(--paper);
     border: 1px solid var(--paper-line);
     border-radius: var(--radius-lg);
@@ -310,6 +313,9 @@
     padding: 0;
     display: flex;
     flex-direction: column;
+    /* Spread over the card's height when the step is taller than the list. */
+    flex: 1;
+    justify-content: space-between;
     gap: var(--space-2);
 }
 
@@ -344,13 +350,16 @@
 
 
 
-/* Stages as badges joined by arrows, top to bottom (four in a row don't fit the column). */
+/* Stages as badges joined by arrows, top to bottom (five in a row don't fit the column),
+   spread over the card's height. */
 .flow {
     list-style: none;
     margin: 0;
     padding: 0;
     display: flex;
     flex-direction: column;
+    flex: 1;
+    justify-content: space-between;
     align-items: center;
 }
 
@@ -421,11 +430,10 @@
     display: flex;
     align-items: center;
     gap: 6px;
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: var(--tracking-widest);
-    text-transform: uppercase;
-    color: var(--color-text-tertiary);
+    /* Like the section headings on the application's page, in miniature. */
+    font-size: var(--text-xs);
+    font-weight: 600;
+    color: var(--color-text-primary);
 }
 
 
@@ -441,7 +449,8 @@
 .cover {
     /* Same content width as the sections above (1160px minus their side padding). */
     width: min(1096px, calc(100% - 2 * var(--space-8)));
-    margin: 0 auto var(--space-16);
+    /* Same space below as between the sections above. */
+    margin: 0 auto var(--space-20);
     padding: var(--space-16) var(--space-8);
     border-radius: var(--radius-2xl);
     background:
@@ -462,7 +471,7 @@
     font-size: clamp(1.75rem, 3.4vw, 2.5rem);
     line-height: 1.1;
     letter-spacing: -0.03em;
-    color: #fffdf8;
+    color: #ffffff;
 }
 
 .cover .coverTitle em {
@@ -477,19 +486,18 @@
 }
 
 .coverPrimary {
-    background: #fffdf8;
+    background: #ffffff;
     color: var(--logo-cover);
 }
 
 .coverPrimary:hover {
-    /* A darker paper tone; white would hardly differ from the paper colour. */
-    background: #ece5d6;
+    background: #ececef;
     color: var(--logo-spine);
 }
 
 .coverGhost {
     background: transparent;
-    color: #fffdf8;
+    color: #ffffff;
     border-color: rgb(255 255 255 / 0.35);
     box-shadow: none;
 }
@@ -497,7 +505,7 @@
 .coverGhost:hover {
     background: rgb(255 255 255 / 0.16);
     border-color: rgb(255 255 255 / 0.75);
-    color: #fffdf8;
+    color: #ffffff;
 }
 
 .coverPrimary:focus-visible,
@@ -566,38 +574,11 @@
 
 /* ---------- Responsive ---------- */
 
-/* Desktop: the hero fills exactly the first screen below the nav, with its content
-   vertically centred, so nothing of it spills past the fold. 102px is HomeNav's height
-   (32px padding top and bottom + logo block + border). */
-@media (min-width: 1024px) {
-    .hero {
-        min-height: calc(100svh - 102px);
-        padding-block: var(--space-10);
-    }
-}
-
-/* Short desktop screens (small laptops): tighten the illustration so the hero still fits. */
-@media (min-width: 1024px) and (max-height: 780px) {
-    .illustration {
-        padding-top: var(--space-4);
-        padding-bottom: var(--space-12);
-    }
-
-    .entry {
-        padding: var(--space-2) 0;
-    }
-
-    .journalPage {
-        padding-top: var(--space-4);
-        padding-bottom: var(--space-4);
-    }
-}
-
 @media (max-width: 1023px) {
     .hero {
         grid-template-columns: 1fr;
         gap: var(--space-12);
-        padding-top: var(--space-16);
+        padding-top: var(--space-10);
         padding-bottom: var(--space-16);
     }
 
@@ -630,7 +611,7 @@
 
 @media (max-width: 639px) {
     .hero {
-        padding: var(--space-10) var(--space-4) var(--space-12);
+        padding: var(--space-8) var(--space-4) var(--space-12);
         gap: var(--space-10);
     }
 
@@ -678,7 +659,7 @@
 
     .cover {
         width: calc(100% - 2 * var(--space-4));
-        margin-bottom: var(--space-12);
+        margin-bottom: var(--space-16);
         padding: var(--space-12) var(--space-6) var(--space-12) calc(var(--space-6) + 20px);
     }
 }

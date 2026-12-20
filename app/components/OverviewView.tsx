@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { ChevronRight, LayoutDashboard } from 'lucide-react';
 
 import PageTitle from './PageTitle';
-import ActivityChart from './ActivityChart';
+import ActivityChart, { CHART_TOOLTIP } from './ActivityChart';
 import { CalendarEvent, JobApplication, Status } from '@/lib/types';
 import { EVENT_KIND_LABELS, formatTime, isUpcoming } from '@/lib/events';
 import { OPEN_STATUSES, STATUSES, STATUS_LABELS } from '@/lib/status';
@@ -33,7 +33,7 @@ type UpcomingItem = {
     when: string; // "Today", "Due tomorrow"…
     urgent: boolean;
     title: string;
-    detail: string; // "Interview · Stackly"
+    detail: string; // "Interview at Stackly"
 };
 
 const relativeDay = (days: number) =>
@@ -122,7 +122,7 @@ export default function OverviewView({
             when: relativeDay(daysUntil(e.event_date)),
             urgent: false,
             title: e.job_applications.title,
-            detail: `${EVENT_KIND_LABELS[e.kind]} · ${e.job_applications.company}`,
+            detail: `${EVENT_KIND_LABELS[e.kind]} at ${e.job_applications.company}`,
         })),
         ...applications.flatMap((app) => {
             const info = upcomingDeadline(app, Infinity);
@@ -136,7 +136,7 @@ export default function OverviewView({
                           when: info.label,
                           urgent: info.urgent,
                           title: app.title,
-                          detail: `Apply by · ${app.company}`,
+                          detail: `Apply to ${app.company}`,
                       },
                   ]
                 : [];
@@ -160,11 +160,7 @@ export default function OverviewView({
                     <StatTile
                         label="This week"
                         value={thisWeekCount}
-                        hint={
-                            thisWeekCount > 0
-                                ? 'Since Monday'
-                                : 'New week, new chances'
-                        }
+                        hint="Since Monday"
                     />
                     <StatTile
                         label="This month"
@@ -182,7 +178,7 @@ export default function OverviewView({
                     {/* Status breakdown: one row per status in pipeline order, the badge names it
                         and a single-colour bar shows its share. Each row opens the filtered list. */}
                     <section
-                        className={`${card} p-5`}
+                        className={`${card} p-4 sm:p-5`}
                         aria-labelledby="status-heading"
                     >
                         <h2
@@ -224,9 +220,14 @@ export default function OverviewView({
                                                     />
                                                     {/* Styled tooltip on hover or keyboard focus
                                                         (the browser's title tooltip can't be styled). */}
-                                                    <span className="pointer-events-none absolute bottom-full left-1/2 z-10 mb-2 -translate-x-1/2 rounded-lg border border-border bg-[var(--color-white)] px-2.5 py-1 text-xs whitespace-nowrap text-foreground tabular-nums opacity-0 shadow-[var(--shadow-sm)] transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
-                                                        {n} of {total} · {share}
-                                                        %
+                                                    <span
+                                                        className={cn(
+                                                            CHART_TOOLTIP,
+                                                            'pointer-events-none absolute bottom-full left-1/2 z-10 mb-2 -translate-x-1/2 opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100'
+                                                        )}
+                                                    >
+                                                        {n} of {total} ({share}
+                                                        %)
                                                     </span>
                                                 </span>
                                                 {/* Count only; the bar already shows the share
@@ -245,7 +246,7 @@ export default function OverviewView({
                     {/* Upcoming: interviews and other events together with deadlines; when
                         first, then what, one link per row. */}
                     <section
-                        className={`${card} p-5`}
+                        className={`${card} p-4 sm:p-5`}
                         aria-labelledby="upcoming-heading"
                     >
                         <div className="mb-3 flex items-center justify-between gap-2">
@@ -288,7 +289,7 @@ export default function OverviewView({
                                                 <span className="block text-xs text-[var(--color-text-tertiary)] tabular-nums">
                                                     {item.date}
                                                     {item.time &&
-                                                        ` · ${item.time}`}
+                                                        `, ${item.time}`}
                                                 </span>
                                             </span>
                                             <span className="min-w-0 flex-1">
@@ -315,7 +316,7 @@ export default function OverviewView({
                 {/* Activity per week/month, with zoom into a period. */}
                 <ActivityChart
                     applications={applications}
-                    className={`${card} p-5`}
+                    className={`${card} p-4 sm:p-5`}
                 />
             </div>
         </div>

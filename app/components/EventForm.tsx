@@ -118,7 +118,7 @@ export default function EventForm({
                             <SelectContent className="max-h-72">
                                 {applications.map((a) => (
                                     <SelectItem key={a.id} value={a.id}>
-                                        {a.title} · {a.company}
+                                        {a.title} at {a.company}
                                     </SelectItem>
                                 ))}
                             </SelectContent>

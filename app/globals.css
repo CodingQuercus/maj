@@ -5,22 +5,21 @@
    class (never set) instead of following the OS setting. */
 @custom-variant dark (&:is(.dark *));
 :root {
-    /* Neutral Palette — the warm paper tones of the start page, so the app and the
-       public page feel like one product. */
-    --color-white: #fffdf8;
-    /* "Paper": cards, inputs, popovers */
-    --color-canvas: #f7f4ee;
+    /* Neutral Palette — plain white with cool, neutral greys. */
+    --color-white: #ffffff;
+    /* Cards, inputs, popovers */
+    --color-canvas: #ffffff;
     /* Page background */
-    --color-surface: #f2eee6;
+    --color-surface: #f4f4f5;
     /* Subtle fills, row hover */
-    --color-overlay: #ebe6dc;
+    --color-overlay: #ececef;
     /* Hover states, subtle fills */
 
-    --color-border: #e8e2d6;
+    --color-border: #e4e4e7;
     /* Default borders */
-    --color-border-soft: #efeae0;
+    --color-border-soft: #efeff1;
     /* Softer dividers */
-    --color-border-hard: #d6cec0;
+    --color-border-hard: #d4d4d8;
     /* Emphasized borders, inputs on focus */
 
     --color-text-primary: #18181a;
@@ -28,7 +27,7 @@
     --color-text-secondary: #52525a;
     /* Body copy, descriptions */
     --color-text-tertiary: #64646e;
-    /* Meta info. Keeps 4.5:1 on every warm background, the hover fill included. */
+    /* Meta info. Keeps 4.5:1 on every background, the hover fill included. */
     --color-text-disabled: #b4b4be;
     /* Disabled states */
 
@@ -275,7 +274,9 @@
         line-height: var(--leading-normal);
         color: var(--color-text-secondary);
         background-color: var(--color-canvas);
-        min-height: 100vh;
+        /* dvh: the height actually visible, so a phone browser's toolbars don't make
+           short pages scroll. */
+        min-height: 100dvh;
     }
 
     /* TYPOGRAPHY */
@@ -312,14 +313,6 @@
 
     h5 {
         font-size: var(--text-base);
-    }
-
-    h6 {
-        font-size: var(--text-sm);
-        font-weight: 500;
-        text-transform: uppercase;
-        letter-spacing: var(--tracking-widest);
-        color: var(--color-text-tertiary);
     }
 
     p {

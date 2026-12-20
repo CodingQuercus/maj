@@ -56,20 +56,25 @@ const sampleEntries = [
 ];
 
 const stages = [
+    { status: 'saved', label: 'Saved' },
     { status: 'applied', label: 'Applied' },
     { status: 'assessment', label: 'Assessment' },
     { status: 'interview', label: 'Interview' },
     { status: 'offer', label: 'Offer' },
 ];
 
-// Demo numbers for the "By status" preview (12 applications in all).
+// Demo numbers for the "By status" preview: every status, as in the app's overview. The 12
+// sent (all but Saved) match the "12 applied" on the journal above.
 const statusCounts = [
+    { status: 'saved', label: 'Saved', count: 2 },
     { status: 'applied', label: 'Applied', count: 5 },
     { status: 'assessment', label: 'Assessment', count: 1 },
     { status: 'interview', label: 'Interview', count: 2 },
     { status: 'offer', label: 'Offer', count: 1 },
+    { status: 'rejected', label: 'Rejected', count: 2 },
+    { status: 'withdrawn', label: 'Withdrawn', count: 1 },
 ];
-const STATUS_TOTAL = 12;
+const STATUS_TOTAL = statusCounts.reduce((sum, s) => sum + s.count, 0);
 
 const features = [
     {
@@ -82,7 +87,7 @@ const features = [
     },
     {
         title: 'Keep everything in one place',
-        desc: 'Job description, notes, deadlines and status — all per application.',
+        desc: 'Job description, notes, deadlines and status for every application.',
     },
 ];
 
@@ -162,7 +167,7 @@ export default async function HomePage() {
                                                 {entry.role}
                                             </span>
                                             <span className={styles.entryMeta}>
-                                                {entry.company} · {entry.date}
+                                                {entry.company}, {entry.date}
                                             </span>
                                         </div>
                                         <span
@@ -188,8 +193,7 @@ export default async function HomePage() {
                     </div>
                     <div className={styles.note}>
                         <span className={styles.noteLabel}>Thu 10:00</span>
-                        Interview at Wavely — video call with the hiring
-                        manager.
+                        Video interview with the hiring manager at Wavely.
                     </div>
                 </div>
             </section>
@@ -215,6 +219,9 @@ export default async function HomePage() {
                                     className={styles.preview}
                                     aria-hidden="true"
                                 >
+                                    <span className={styles.previewTitle}>
+                                        Stages
+                                    </span>
                                     {/* The stages an application moves through. */}
                                     <ol className={styles.flow}>
                                         {stages.map((st, j) => (
@@ -311,7 +318,7 @@ export default async function HomePage() {
                                             </span>
                                         </span>
                                         <span className={styles.detailApplied}>
-                                            Applied 2026-05-10 · Deadline
+                                            Applied 2026-05-10, deadline
                                             2026-06-01
                                         </span>
                                     </div>

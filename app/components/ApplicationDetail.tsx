@@ -190,13 +190,17 @@ export default function ApplicationDetail({
 
     return (
         <>
-            <div className="p-4 sm:p-8">
+            {/* One column width for the whole page, so Edit, the section buttons and Delete
+                share a right edge and stay near the text on wide screens. */}
+            <div className="max-w-[800px] p-4 sm:p-8">
                 {/* A real link to the list (works when opened from a shared link too). A plain
                     click returns to the list with the filters the user left it with. */}
-                {/* Phones: the menu button sits beside Back (the page has no title row icon). */}
-                <div className="mb-2 flex items-center gap-1 sm:mb-3">
+                {/* Phones: the menu button gets its own row above Back, so the two aren't
+                    mistaken for one control. From sm up the button is hidden. */}
+                <div className="mb-2 flex flex-col items-start gap-1 sm:mb-3">
                 <MobileMenuButton />
-                <Button asChild variant="ghost" size="sm">
+                {/* Pulled left by its padding, so the arrow lines up with the title. */}
+                <Button asChild variant="ghost" size="sm" className="-ml-3">
                     <Link
                         href="/applications"
                         onClick={(e) => {
@@ -215,11 +219,57 @@ export default function ApplicationDetail({
                 <header className="mb-3 flex flex-col gap-3 sm:mb-6">
                     <div className="flex items-center justify-between gap-4">
                         <h1 className="min-w-0 text-xl break-words sm:text-3xl">{application.title}</h1>
-                        <Button variant="outline" size="sm" onClick={() => setDrawerOpen(true)}>
-                            <Pencil size={14} aria-hidden="true" />
-                            Edit
-                        </Button>
+                        {/* The actions on the whole application, together at the top. */}
+                        <div className="flex shrink-0 gap-2">
+                            {/* Icons only on phones, so the title keeps its room. */}
+                            <Button
+                                variant="outline"
+                                size="sm"
+                                aria-label="Edit application"
+                                onClick={() => setDrawerOpen(true)}
+                            >
+                                <Pencil size={14} aria-hidden="true" />
+                                <span className="hidden sm:inline">Edit</span>
+                            </Button>
+                            <AlertDialog
+                                open={confirmDeleteOpen}
+                                // Stay open while deleting so the spinner stays visible.
+                                onOpenChange={(next) => !deleting && setConfirmDeleteOpen(next)}
+                            >
+                                <AlertDialogTrigger asChild>
+                                    <Button
+                                        variant="outline"
+                                        size="sm"
+                                        aria-label="Delete application"
+                                        className="text-destructive hover:text-destructive"
+                                    >
+                                        <Trash2 size={14} aria-hidden="true" />
+                                        <span className="hidden sm:inline">Delete</span>
+                                    </Button>
+                                </AlertDialogTrigger>
+                                <AlertDialogContent>
+                                    <AlertDialogHeader>
+                                        <AlertDialogTitle>Delete this application?</AlertDialogTitle>
+                                        <AlertDialogDescription>
+                                            {`${application.title} at ${application.company} will be permanently deleted. This can't be undone.`}
+                                        </AlertDialogDescription>
+                                    </AlertDialogHeader>
+                                    <AlertDialogFooter>
+                                        <AlertDialogCancel disabled={deleting}>Cancel</AlertDialogCancel>
+                                        {/* A plain Button rather than AlertDialogAction, which would close the dialog before the delete finishes. */}
+                                        <Button variant="destructive" onClick={handleDelete} loading={deleting}>
+                                            {deleting ? 'Deleting…' : 'Delete application'}
+                                        </Button>
+                                    </AlertDialogFooter>
+                                </AlertDialogContent>
+                            </AlertDialog>
+                        </div>
                     </div>
+                    {deleteError && (
+                        <p className="field-error" role="alert">
+                            {deleteError}
+                        </p>
+                    )}
 
                     {/* Status uses the same menu as the list, so it is changed the same way everywhere. */}
                     <div className="flex flex-wrap items-center gap-4">
@@ -269,7 +319,7 @@ export default function ApplicationDetail({
                     {/* Saved (not applied yet): one click to record applying. After a missed
                         deadline the user chooses what happens; nothing changes by itself. */}
                     {isSaved && (
-                        <div className="flex max-w-[600px] flex-col gap-3 rounded-lg border border-dashed border-[var(--color-border-hard)] bg-[var(--color-surface)] p-4 sm:flex-row sm:items-center sm:justify-between">
+                        <div className="flex flex-col gap-3 rounded-lg border border-dashed border-[var(--color-border-hard)] bg-[var(--color-surface)] p-4 sm:flex-row sm:items-center sm:justify-between">
                             <p className="text-sm text-[var(--color-text-secondary)]" suppressHydrationWarning>
                                 {missed
                                     ? `The last day to apply was ${formatDate(application.deadline!)}. Did you apply?`
@@ -305,7 +355,7 @@ export default function ApplicationDetail({
                         )}
                     </div>
                     {application.description ? (
-                        <p className="max-w-[700px] text-sm whitespace-pre-wrap">{application.description}</p>
+                        <p className="text-sm whitespace-pre-wrap">{application.description}</p>
                     ) : (
                         <p className={emptyText}>No description added.</p>
                     )}
@@ -326,7 +376,7 @@ export default function ApplicationDetail({
                 <section className="py-4">
                     <SectionLabel icon={<StickyNote size={16} />} label="Notes" />
                     {application.notes ? (
-                        <p className="max-w-[700px] text-sm whitespace-pre-wrap">{application.notes}</p>
+                        <p className="text-sm whitespace-pre-wrap">{application.notes}</p>
                     ) : (
                         <p className={emptyText}>No notes added.</p>
                     )}
@@ -336,7 +386,7 @@ export default function ApplicationDetail({
 
                 {/* Contacts */}
                 <section className="py-4">
-                    <div className="mb-3 flex max-w-[600px] items-center justify-between">
+                    <div className="mb-3 flex items-center justify-between">
                         <SectionLabel icon={<Users size={16} />} label="Contacts" noMargin />
                         <Button
                             variant="ghost"
@@ -393,8 +443,7 @@ export default function ApplicationDetail({
                         <p className={emptyText}>No contacts added.</p>
                     )}
 
-                    {/* Capped width so the edit and delete buttons stay next to the text on wide screens. */}
-                    <ul className="flex max-w-[600px] flex-col gap-2">
+                    <ul className="flex flex-col gap-2">
                         {contacts.map((contact) => (
                             <li
                                 key={contact.id}
@@ -425,42 +474,6 @@ export default function ApplicationDetail({
                     </ul>
                 </section>
 
-                <hr />
-
-                {/* Delete */}
-                <section className="flex flex-col items-end gap-2 py-6">
-                    {deleteError && (
-                        <p className="field-error" role="alert">
-                            {deleteError}
-                        </p>
-                    )}
-                    <AlertDialog
-                        open={confirmDeleteOpen}
-                        // Stay open while deleting so the spinner stays visible.
-                        onOpenChange={(next) => !deleting && setConfirmDeleteOpen(next)}
-                    >
-                        <AlertDialogTrigger asChild>
-                            <Button variant="destructive" size="sm">
-                                Delete application
-                            </Button>
-                        </AlertDialogTrigger>
-                        <AlertDialogContent>
-                            <AlertDialogHeader>
-                                <AlertDialogTitle>Delete this application?</AlertDialogTitle>
-                                <AlertDialogDescription>
-                                    {`${application.title} at ${application.company} will be permanently deleted. This can't be undone.`}
-                                </AlertDialogDescription>
-                            </AlertDialogHeader>
-                            <AlertDialogFooter>
-                                <AlertDialogCancel disabled={deleting}>Cancel</AlertDialogCancel>
-                                {/* A plain Button rather than AlertDialogAction, which would close the dialog before the delete finishes. */}
-                                <Button variant="destructive" onClick={handleDelete} loading={deleting}>
-                                    {deleting ? 'Deleting…' : 'Delete application'}
-                                </Button>
-                            </AlertDialogFooter>
-                        </AlertDialogContent>
-                    </AlertDialog>
-                </section>
             </div>
 
             <ApplicationDrawer

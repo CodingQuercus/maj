@@ -46,7 +46,7 @@ export default function AccountActions({ email, isDemo }: AccountActionProps) {
         setResetSent(true);
     };
 
-    const card = 'rounded-xl border border-border bg-card p-6 shadow-[var(--shadow-xs)]';
+    const card = 'rounded-xl border border-border bg-card p-4 shadow-[var(--shadow-xs)] sm:p-5';
     const muted = 'text-sm text-[var(--color-text-tertiary)]';
 
     return (

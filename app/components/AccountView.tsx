@@ -15,22 +15,21 @@ export default function AccountView({
     createdAt,
     isDemo,
 }: AccountViewProps) {
-    const label =
-        'mb-1 block text-xs tracking-[0.08em] text-[var(--color-text-tertiary)] uppercase';
+    const label = 'mb-0.5 block text-xs text-[var(--color-text-tertiary)]';
 
     return (
         <div className="p-4 sm:p-8">
             <PageTitle icon={<Settings />} title="Account" />
             <hr />
 
-            <div className="pt-4">
+            <div>
                 <section
-                    className="mb-4 max-w-[480px] rounded-xl border border-border bg-card p-6 shadow-[var(--shadow-xs)]"
+                    className="mb-4 max-w-[480px] rounded-xl border border-border bg-card p-4 shadow-[var(--shadow-xs)] sm:p-5"
                     aria-labelledby="profile-heading"
                 >
                     <h2
                         id="profile-heading"
-                        className="mb-6 text-[length:var(--text-md)]"
+                        className="mb-3 text-[length:var(--text-md)]"
                     >
                         Profile
                     </h2>

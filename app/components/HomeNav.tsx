@@ -32,7 +32,7 @@ export default function HomeNav() {
             aria-label="Main navigation"
             // The translucent background follows the page canvas, so pages that override
             // --color-canvas (the start page) get a matching nav.
-            className="sticky top-0 z-50 flex items-center justify-between border-b border-[var(--color-border-soft)] bg-[color-mix(in_srgb,var(--color-canvas)_85%,transparent)] p-4 backdrop-blur-[8px] sm:p-8"
+            className="sticky top-0 z-50 flex items-center justify-between border-b border-[var(--color-border-soft)] bg-[color-mix(in_srgb,var(--color-canvas)_85%,transparent)] p-4 backdrop-blur-[8px] sm:h-20 sm:px-8 sm:py-0"
         >
             <BrandLink />
             <Button asChild variant="outline" size="sm">

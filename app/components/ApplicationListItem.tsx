@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { Clock } from 'lucide-react';
+import { Calendar, Clock, MapPin } from 'lucide-react';
 
 import { JobApplication } from '@/lib/types';
 import { formatDate } from '@/lib/dates';
@@ -10,29 +10,29 @@ import StatusPopover from './StatusPopover';
 import { deadlinePassed, upcomingDeadline } from '@/lib/deadline';
 import { cn } from '@/lib/utils';
 
-// Under the title of a saved job: "Apply within 3 days" when its deadline is in the next
-// two weeks (amber when three days or less remain), or "Deadline passed".
-function DeadlineNote({ application }: ApplicationItemProps) {
-    if (deadlinePassed(application)) {
-        return (
-            <span
-                className="mt-0.5 flex items-center gap-1 text-xs font-normal text-[var(--color-text-tertiary)]"
-                suppressHydrationWarning
-            >
-                <Clock size={12} aria-hidden="true" />
-                Deadline passed
-            </span>
-        );
-    }
-    const info = upcomingDeadline(application);
+// A saved job's deadline: "Apply within 3 days" when it is in the next two weeks (urgent
+// when three days or less remain), "Deadline passed", or null when there is nothing to say.
+function deadlineNote(application: JobApplication) {
+    if (deadlinePassed(application))
+        return { label: 'Deadline passed', urgent: false };
+    return upcomingDeadline(application);
+}
+
+// The note above, amber when urgent.
+function DeadlineNote({
+    application,
+    className,
+}: ApplicationItemProps & { className?: string }) {
+    const info = deadlineNote(application);
     if (!info) return null;
     return (
         <span
             className={cn(
-                'mt-0.5 flex items-center gap-1 text-xs font-normal',
+                'flex items-center gap-1 text-xs font-normal',
                 info.urgent
                     ? 'text-[var(--status-interview-text)]'
-                    : 'text-[var(--color-text-tertiary)]'
+                    : 'text-[var(--color-text-tertiary)]',
+                className
             )}
             // "Today" can differ between the server and the browser around midnight.
             suppressHydrationWarning
@@ -75,24 +75,46 @@ export function ApplicationCard({ application }: ApplicationItemProps) {
                     >
                         {application.title}
                     </Link>
-                    <p className="truncate text-sm text-[var(--color-text-secondary)]">
+                    <p className="mt-0.5 truncate text-sm text-[var(--color-text-secondary)]">
                         {application.company}
                     </p>
-                    <DeadlineNote application={application} />
                 </div>
-                <div className="relative z-10 shrink-0">
+                {/* Pulled up so the badge's middle lines up with the title. */}
+                <div className="relative z-10 -mt-1 shrink-0">
                     <StatusPopover
                         applicationId={application.id}
                         currentStatus={application.status}
                     />
                 </div>
             </div>
-            <div className="flex gap-3 text-xs text-[var(--color-text-tertiary)] tabular-nums">
-                {application.location && <span>{application.location}</span>}
-                {application.applied_at && (
-                    <span>{appliedAt(application)}</span>
-                )}
-            </div>
+            {/* Place, date and deadline on one row at the bottom, so every card has the same
+                layout. Same icons as on the application's page. */}
+            {(application.location ||
+                application.applied_at ||
+                deadlineNote(application)) && (
+                <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-[var(--color-text-tertiary)] tabular-nums">
+                    {application.location && (
+                        <span className="flex min-w-0 items-center gap-1">
+                            <MapPin
+                                size={12}
+                                aria-hidden="true"
+                                className="shrink-0"
+                            />
+                            <span className="truncate">
+                                {application.location}
+                            </span>
+                        </span>
+                    )}
+                    {application.applied_at && (
+                        <span className="flex items-center gap-1">
+                            <Calendar size={12} aria-hidden="true" />
+                            <span className="sr-only">Applied </span>
+                            {appliedAt(application)}
+                        </span>
+                    )}
+                    <DeadlineNote application={application} />
+                </div>
+            )}
         </li>
     );
 }
@@ -131,7 +153,7 @@ export function ApplicationRow({ application }: ApplicationItemProps) {
                 >
                     {application.title}
                 </Link>
-                <DeadlineNote application={application} />
+                <DeadlineNote application={application} className="mt-0.5" />
             </td>
             <td
                 className="truncate px-4 py-3 text-sm text-[var(--color-text-secondary)]"

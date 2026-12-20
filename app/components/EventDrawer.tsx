@@ -100,7 +100,7 @@ export default function EventDrawer({
                             className="flex items-center gap-2 text-sm"
                         >
                             <ExternalLink size={14} aria-hidden="true" />
-                            {event.job_applications.title} ·{' '}
+                            {event.job_applications.title} at{' '}
                             {event.job_applications.company}
                         </Link>
                     )}

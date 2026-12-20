@@ -121,7 +121,7 @@ export default function EventsSection({
 
     return (
         <section className="py-4">
-            <div className="mb-3 flex max-w-[600px] items-center justify-between">
+            <div className="mb-3 flex items-center justify-between">
                 <SectionLabel
                     icon={<CalendarClock size={16} />}
                     label="Events"
@@ -146,8 +146,7 @@ export default function EventsSection({
                 </p>
             )}
 
-            {/* Capped width so the edit and delete buttons stay next to the text on wide screens. */}
-            <ul className="flex max-w-[600px] flex-col gap-2">
+            <ul className="flex flex-col gap-2">
                 {events.map((event) =>
                     editing === event.id ? (
                         <li key={event.id}>{form(event)}</li>
@@ -169,7 +168,7 @@ export default function EventsSection({
                                     <span className="text-[var(--color-text-secondary)] tabular-nums">
                                         {formatDate(event.event_date)}
                                         {event.start_time &&
-                                            ` · ${formatTime(event.start_time)}`}
+                                            `, ${formatTime(event.start_time)}`}
                                     </span>
                                     {!isUpcoming(event) && (
                                         <span className="text-xs text-[var(--color-text-tertiary)]">

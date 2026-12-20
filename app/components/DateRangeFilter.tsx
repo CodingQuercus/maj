@@ -110,9 +110,11 @@ export default function DateRangeFilter({
                 )}
             </div>
             <PopoverContent align="start" className="w-auto p-0">
-                <div className="flex flex-col sm:flex-row">
+                {/* Phones: as wide as the calendar (w-min), with the quick choices in two
+                    columns above it. From sm: the choices in a column beside it. */}
+                <div className="flex w-min flex-col sm:w-auto sm:flex-row">
                     {/* Quick choices */}
-                    <ul className="flex flex-wrap gap-1 border-b border-border p-2 sm:w-40 sm:flex-col sm:flex-nowrap sm:border-r sm:border-b-0">
+                    <ul className="grid grid-cols-2 gap-1 border-b border-border p-2 sm:flex sm:w-40 sm:flex-col sm:border-r sm:border-b-0">
                         <li>
                             <Button
                                 variant="ghost"

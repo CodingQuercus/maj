@@ -121,7 +121,22 @@ export default function CalendarView({
     return (
         // On larger screens the two cards fill the window's height, side by side.
         <div className="flex min-h-dvh flex-col p-4 sm:p-8">
-            <PageTitle icon={<CalendarDays />} title="Calendar" />
+            {/* Add event sits with the title, like New application: it belongs to both the
+                month and the list. It adds on the picked day, or today. */}
+            <div className="flex items-center justify-between">
+                <PageTitle icon={<CalendarDays />} title="Calendar" noMargin />
+                <Button
+                    aria-label={`Add event on ${formatDayLong(picked ?? today)}`}
+                    size="icon"
+                    className="sm:w-auto sm:px-4"
+                    onClick={() =>
+                        setDrawer({ open: true, date: picked ?? today })
+                    }
+                >
+                    <Plus size={16} aria-hidden="true" />
+                    <span className="hidden sm:inline">Add event</span>
+                </Button>
+            </div>
             <hr />
 
             <div className="grid grid-cols-1 gap-4 md:min-h-[560px] md:flex-1 md:grid-cols-2 md:grid-rows-[minmax(0,1fr)] md:gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
@@ -140,7 +155,6 @@ export default function CalendarView({
                     today={today}
                     days={days}
                     onShowUpcoming={() => setPicked(null)}
-                    onAdd={(date) => setDrawer({ open: true, date })}
                     onEdit={(event) => setDrawer({ open: true, event })}
                 />
             </div>
@@ -227,7 +241,7 @@ function MonthGrid({
             </div>
             <div
                 aria-hidden="true"
-                className="grid grid-cols-7 pb-1 text-center text-[11px] tracking-wider text-[var(--color-text-tertiary)] uppercase"
+                className="grid grid-cols-7 pb-1 text-center text-xs text-[var(--color-text-tertiary)]"
             >
                 {WEEKDAYS.map((d) => (
                     <span key={d}>
@@ -337,14 +351,12 @@ function Agenda({
     today,
     days,
     onShowUpcoming,
-    onAdd,
     onEdit,
 }: {
     picked: string | null;
     today: string;
     days: Map<string, Day>;
     onShowUpcoming: () => void;
-    onAdd: (date: string) => void;
     onEdit: (event: CalendarEvent) => void;
 }) {
     const shown = picked
@@ -352,12 +364,11 @@ function Agenda({
         : nextDays(today, UPCOMING_DAYS).filter((key) =>
               hasItems(days.get(key))
           );
-    const addDate = picked ?? today;
 
     return (
         <section
             aria-labelledby="agenda-heading"
-            className="flex flex-col rounded-xl border border-border bg-card p-4 shadow-[var(--shadow-xs)]"
+            className="flex flex-col rounded-xl border border-border bg-card p-4 shadow-[var(--shadow-xs)] sm:p-5"
         >
             {picked && (
                 <Button
@@ -370,30 +381,16 @@ function Agenda({
                     Next {UPCOMING_DAYS} days
                 </Button>
             )}
-            <div className="mb-3 flex items-center justify-between gap-2">
-                <h3
-                    id="agenda-heading"
-                    aria-live="polite"
-                    className={cn(
-                        'text-[length:var(--text-md)]',
-                        picked === today && 'text-primary'
-                    )}
-                >
-                    {picked
-                        ? formatDayShort(picked)
-                        : `Next ${UPCOMING_DAYS} days`}
-                </h3>
-                {/* Adds on the picked day, or today. */}
-                <Button
-                    variant="outline"
-                    size="sm"
-                    aria-label={`Add event on ${formatDayLong(addDate)}`}
-                    onClick={() => onAdd(addDate)}
-                >
-                    <Plus size={14} aria-hidden="true" />
-                    Add event
-                </Button>
-            </div>
+            <h3
+                id="agenda-heading"
+                aria-live="polite"
+                className={cn(
+                    'mb-3 text-[length:var(--text-md)]',
+                    picked === today && 'text-primary'
+                )}
+            >
+                {picked ? formatDayShort(picked) : `Next ${UPCOMING_DAYS} days`}
+            </h3>
 
             {shown.length === 0 || (picked && !hasItems(days.get(picked))) ? (
                 <p className="text-sm text-[var(--color-text-tertiary)]">

@@ -23,7 +23,7 @@ export default function SortableColumnHeader({
         <button
             onClick={() => onSort(sortKey)}
             aria-label={`Sort by ${label}`}
-            className={`flex cursor-pointer items-center gap-1 border-none bg-transparent p-0 text-xs font-medium tracking-[0.08em] uppercase ${
+            className={`flex cursor-pointer items-center gap-1 border-none bg-transparent p-0 text-xs font-medium ${
                 active ? 'text-foreground' : 'text-[var(--color-text-tertiary)]'
             }`}
         >
